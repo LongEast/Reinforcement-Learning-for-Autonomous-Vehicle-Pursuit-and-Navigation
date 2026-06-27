@@ -1,0 +1,22 @@
+name: bullet_env
+
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pybullet
+  - gymnasium
+  - pandas
+  - numpy
+  - stable-baselines3
+  - pytorch
+  - torchvision
+  - torchaudio
+  - tensorboard
+  - matplotlib
+  - tqdm
+  - rich
+  - ffmpeg

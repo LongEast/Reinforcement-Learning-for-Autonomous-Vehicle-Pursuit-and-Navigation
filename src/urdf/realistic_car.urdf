@@ -1,0 +1,231 @@
+<?xml version="1.0"?>
+<robot name="realistic_car">
+  
+  <!-- ========== MAIN CHASSIS (LOW CENTER OF MASS) ========== -->
+  <link name="base_link">
+
+   <visual>
+    <geometry>
+      <mesh filename="Car.dae" scale=".235 .15 .2"/>
+    </geometry>
+    <origin xyz="0 0 0" rpy="0 0 1.5708"/>
+  </visual>
+
+
+    <visual>
+      <geometry>
+        <box size="0.5 0.25 0.08"/>
+      </geometry>
+      <origin xyz="0 0 0.12" rpy="0 0 0"/>
+      <material name="blue">
+        <color rgba="0.3 0.5 0.8 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.5 0.25 0.08"/>
+      </geometry>
+      <origin xyz="0 0 0.12" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <!-- LOW CENTER OF MASS - keeps car planted -->
+      <origin xyz="0.03 0 0.03" rpy="0 0 0"/>
+      <!-- Heavy chassis resists becoming airborne -->
+      <mass value="128.0"/>
+      <!-- High roll (ixx) and pitch (iyy) inertia to resist tipping -->
+      <inertia ixx="0.7" ixy="0.0" ixz="0.0" 
+               iyy="1.0" iyz="0.0" izz="1.1"/>
+    </inertial>
+  </link>
+
+  <!-- ========== FRONT LEFT ========== -->
+  
+  <link name="front_left_steer">
+    <visual>
+      <geometry>
+        <cylinder radius="0.015" length="0.03"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+    <inertial>
+      <mass value="0.9"/>
+      <inertia ixx="0.0012" ixy="0" ixz="0" iyy="0.0012" iyz="0" izz="0.0012"/>
+    </inertial>
+  </link>
+
+  <link name="front_left_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius=".1" length="0.09"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius=".1" length="0.09"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.010" ixy="0.0" ixz="0.0" 
+               iyy="0.016" iyz="0.0" izz="0.010"/>
+    </inertial>
+  </link>
+
+  <!-- ========== FRONT RIGHT ========== -->
+  
+  <link name="front_right_steer">
+    <visual>
+      <geometry>
+        <cylinder radius="0.015" length="0.03"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+    <inertial>
+      <mass value="0.9"/>
+      <inertia ixx="0.0012" ixy="0" ixz="0" iyy="0.0012" iyz="0" izz="0.0012"/>
+    </inertial>
+  </link>
+
+  <link name="front_right_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius=".1" length="0.09"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius=".1" length="0.09"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.010" ixy="0.0" ixz="0.0" 
+               iyy="0.016" iyz="0.0" izz="0.010"/>
+    </inertial>
+  </link>
+
+  <!-- ========== REAR LEFT ========== -->
+  
+  <link name="rear_left_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius=".1" length="0.09"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius=".1" length="0.09"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.010" ixy="0.0" ixz="0.0" 
+               iyy="0.016" iyz="0.0" izz="0.010"/>
+    </inertial>
+  </link>
+
+  <!-- ========== REAR RIGHT ========== -->
+  
+  <link name="rear_right_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius=".1" length="0.09"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius=".1" length="0.09"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.010" ixy="0.0" ixz="0.0" 
+               iyy="0.016" iyz="0.0" izz="0.010"/>
+    </inertial>
+  </link>
+
+  <!-- ========== JOINTS ========== -->
+
+  <!-- FRONT LEFT -->
+  
+  <joint name="front_left_steer_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_left_steer"/>
+    <origin xyz="0.2 0.17 0.08" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="120.0" lower="-0.45" upper="0.45" velocity="3.0"/>
+    <dynamics damping="5.5" friction="0.5"/>
+  </joint>
+
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_left_steer"/>
+    <child link="front_left_wheel"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="1.0" friction="0.25"/>
+  </joint>
+
+  <!-- FRONT RIGHT -->
+  
+  <joint name="front_right_steer_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_right_steer"/>
+    <origin xyz="0.2 -0.17 0.08" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="120.0" lower="-0.45" upper="0.45" velocity="3.0"/>
+    <dynamics damping="5.5" friction="0.5"/>
+  </joint>
+
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_right_steer"/>
+    <child link="front_right_wheel"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="1.0" friction="0.25"/>
+  </joint>
+
+  <!-- REAR LEFT -->
+  
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel"/>
+    <origin xyz="-0.2 0.17 0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="1.0" friction="0.25"/>
+  </joint>
+
+  <!-- REAR RIGHT -->
+  
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel"/>
+    <origin xyz="-0.2 -0.17 0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="1.0" friction="0.25"/>
+  </joint>
+
+</robot>
